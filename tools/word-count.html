@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; worker-src 'self'; img-src 'self' blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>字数统计 · 微工具站</title>
+<meta name="description" content="实时查看字符、汉字、词数和段落。">
+<meta property="og:title" content="字数统计 · 微工具站">
+<meta property="og:description" content="实时查看字符、汉字、词数和段落。">
+<meta property="og:type" content="website"><link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="preload" href="../assets/fonts/space-grotesk/latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/jetbrains-mono/latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script defer src="../assets/site.js"></script>
+<script defer src="../assets/tools/word-count.js"></script>
+</head>
+<body>
+<a href="#main" class="skip">跳转到正文</a>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="../index.html"><img src="../assets/icon.svg" width="24" height="24" alt="">微工具站</a>
+<nav aria-label="站点导航">
+<a href="../index.html#all-tools">全部工具</a>
+<details class="menu"><summary>工具<span aria-hidden="true">⌄</span></summary>
+<ul><li><a href="qr.html">二维码生成器</a></li><li><a href="pdf.html">PDF 合并与拆分</a></li><li><a href="image.html">图片压缩转换</a></li><li><a href="word-count.html" aria-current="page">字数统计</a></li><li><a href="password.html">密码生成与强度检测</a></li><li><a href="json.html">JSON 格式化校验</a></li>
+</ul></details>
+<a href="../about.html">关于</a>
+</nav>
+</div>
+</header>
+<main id="main" class="container"><article class="workspace">
+<div class="tool-task">
+<div class="tool-heading"><a class="breadcrumb" href="../index.html#all-tools">← 全部工具</a><h1>字数统计</h1>
+<p>实时查看字符、汉字、词数和段落。</p>
+</div>
+<section class="work-panel" aria-label="字数统计">
+<div class="work-input">
+<h2>输入</h2>
+<p id="status" class="status" role="status" data-state="loading">正在准备工具…</p>
+<fieldset id="controls" class="controls" disabled>
+<div class="field">
+<label for="input">待统计文本</label>
+<textarea id="input" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+</div>
+<div class="field">
+<label for="file">导入 UTF-8 文本</label><input id="file" type="file" accept=".txt,text/plain" aria-describedby="file-limit">
+</div>
+<p class="hint" id="file-limit">可处理大小取决于浏览器和设备可用内存。文件不离开本机，可在开发者工具 Network 中验证。</p>
+<label class="choice"><input id="remember" type="checkbox" autocomplete="off">在此设备记住草稿</label>
+<button id="reset" type="button">清空文本</button>
+<p id="draft-status" role="status" class="hint"></p>
+</fieldset>
+<noscript>
+<p>启用 JavaScript 后可使用此工具。</p>
+</noscript>
+</div>
+<div class="work-result">
+<h2>结果</h2>
+<dl class="metrics">
+<div><dt>字符</dt><dd id="chars">0</dd>
+</div>
+<div><dt>非空白字符</dt><dd id="nonspace">0</dd>
+</div>
+<div><dt>汉字</dt><dd id="han">0</dd>
+</div>
+<div><dt>词</dt><dd id="words">0</dd>
+</div>
+<div><dt>非空段落</dt><dd id="paragraphs">0</dd>
+</div>
+</dl>
+<p id="count-mode" class="hint"></p>
+<div class="actions">
+<button id="copy" type="button" class="primary" disabled>复制摘要</button>
+<button id="download" type="button" disabled>下载 TXT</button>
+</div>
+<textarea id="manual-copy" aria-label="手动复制文本" spellcheck="false" autocapitalize="off" autocomplete="off" readonly hidden></textarea>
+</div>
+</section>
+</div>
+<div class="tool-info">
+<section>
+<h2>怎么用</h2>
+<p>输入或导入文本即可统计。段落以空行分隔。可复制摘要或下载文本报告。</p>
+</section>
+<section>
+<h2>隐私</h2>
+<p>仅在你开启草稿开关后，文本才保存在当前浏览器。关闭开关或清空即可删除。</p>
+</section>
+<section>
+<h2>接下来可以用</h2>
+<ul class="related"><li><a href="json.html">JSON 格式化校验</a></li><li><a href="qr.html">二维码生成器</a></li>
+</ul>
+</section>
+</div></article></main>
+<footer class="site-footer">
+<div class="container footer-inner">
+<div><strong>微工具站</strong>
+<p>文件和文本在当前浏览器内处理。</p>
+</div>
+<nav aria-label="页脚导航"><a href="../index.html#all-tools">全部工具</a><a href="../about.html">关于</a></nav>
+</div>
+</footer>
+</body>
+</html>

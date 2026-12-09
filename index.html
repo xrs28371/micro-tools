@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; worker-src 'self'; img-src 'self' blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>微工具站</title>
+<meta name="description" content="在浏览器里生成二维码、整理 PDF、压缩图片、统计字数、生成密码及校验 JSON。">
+<meta property="og:title" content="微工具站">
+<meta property="og:description" content="在浏览器里生成二维码、整理 PDF、压缩图片、统计字数、生成密码及校验 JSON。">
+<meta property="og:type" content="website"><link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="preload" href="assets/fonts/space-grotesk/latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+</head>
+<body>
+<a href="#main" class="skip">跳转到正文</a>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="index.html"><img src="assets/icon.svg" width="24" height="24" alt="">微工具站</a>
+<nav aria-label="站点导航">
+<a href="index.html#all-tools">全部工具</a>
+<details class="menu"><summary>工具<span aria-hidden="true">⌄</span></summary><ul><li><a href="tools/qr.html">二维码生成器</a></li><li><a href="tools/pdf.html">PDF 合并与拆分</a></li><li><a href="tools/image.html">图片压缩转换</a></li><li><a href="tools/word-count.html">字数统计</a></li><li><a href="tools/password.html">密码生成与强度检测</a></li><li><a href="tools/json.html">JSON 格式化校验</a></li></ul></details>
+<a href="about.html">关于</a>
+</nav>
+</div>
+</header>
+<main id="main" class="container">
+<section class="home-intro"><h1>微工具站</h1><p>二维码、PDF、图片和文本，用浏览器就能处理。</p></section>
+<section id="all-tools"><h2>全部工具</h2><div class="cards">
+<a class="tool-card" href="tools/qr.html"><svg class="tool-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h6v6H3z M15 3h6v6h-6z M3 15h6v6H3z M15 15h3v3h3v3h-6z M12 3v6 M3 12h6 M12 12h1 M18 12h3 M12 16v5"/></svg><h3>二维码生成器</h3><p>把文字或网址变成可扫码的图片。</p><span class="capability">PNG / SVG</span></a>
+<a class="tool-card" href="tools/pdf.html"><svg class="tool-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v5h5 M9 12h6 M9 16h6"/></svg><h3>PDF 合并与拆分</h3><p>按顺序合并文档，或提取指定页面。</p><span class="capability">PDF · 按页处理</span></a>
+<a class="tool-card" href="tools/image.html"><svg class="tool-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3z M3 17l5-5 4 4 3-3 6 5 M15 8h.01"/></svg><h3>图片压缩转换</h3><p>缩小图片体积，调整尺寸或更换格式。</p><span class="capability">JPEG / PNG / WebP</span></a>
+<a class="tool-card" href="tools/word-count.html"><svg class="tool-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16 M4 10h12 M4 15h16 M4 20h8"/></svg><h3>字数统计</h3><p>实时查看字符、汉字、词数和段落。</p><span class="capability">纯文本 · TXT</span></a>
+<a class="tool-card" href="tools/password.html"><svg class="tool-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h16v11H4z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3"/></svg><h3>密码生成与强度检测</h3><p>生成随机密码，查看样例的强度。</p><span class="capability">8–128 位 · 五级评分</span></a>
+<a class="tool-card" href="tools/json.html"><svg class="tool-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H7v6l-3 3 3 3v6h2 M15 3h2v6l3 3-3 3v6h-2"/></svg><h3>JSON 格式化校验</h3><p>检查语法，按需缩进或压紧。</p><span class="capability">JSON · 保留原始数字和键</span></a>
+</div></section>
+<section class="info-block"><h2>文件留在本机</h2><p>六项工具均可免费使用，无需上传或注册。工具就绪后，即可断网处理新输入。</p><a href="about.html">了解如何验证本地处理</a></section>
+</main>
+<footer class="site-footer">
+<div class="container footer-inner">
+<div><strong>微工具站</strong><p>文件和文本在当前浏览器内处理。</p></div>
+<nav aria-label="页脚导航"><a href="index.html#all-tools">全部工具</a><a href="about.html">关于</a></nav>
+</div>
+</footer>
+</body>
+</html>

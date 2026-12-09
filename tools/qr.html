@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; worker-src 'self'; img-src 'self' blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>二维码生成器 · 微工具站</title>
+<meta name="description" content="把文字或网址变成可扫码的图片。">
+<meta property="og:title" content="二维码生成器 · 微工具站">
+<meta property="og:description" content="把文字或网址变成可扫码的图片。">
+<meta property="og:type" content="website"><link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="preload" href="../assets/fonts/space-grotesk/latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/jetbrains-mono/latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script defer src="../vendor/qrcode-generator-1.4.4/qrcode.js"></script>
+<script defer src="../vendor/qrcode-generator-1.4.4/qrcode_UTF8.js"></script>
+<script defer src="../assets/site.js"></script>
+<script defer src="../assets/tools/qr.js"></script>
+</head>
+<body>
+<a href="#main" class="skip">跳转到正文</a>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="../index.html"><img src="../assets/icon.svg" width="24" height="24" alt="">微工具站</a>
+<nav aria-label="站点导航">
+<a href="../index.html#all-tools">全部工具</a>
+<details class="menu"><summary>工具<span aria-hidden="true">⌄</span></summary>
+<ul><li><a href="qr.html" aria-current="page">二维码生成器</a></li><li><a href="pdf.html">PDF 合并与拆分</a></li><li><a href="image.html">图片压缩转换</a></li><li><a href="word-count.html">字数统计</a></li><li><a href="password.html">密码生成与强度检测</a></li><li><a href="json.html">JSON 格式化校验</a></li>
+</ul></details>
+<a href="../about.html">关于</a>
+</nav>
+</div>
+</header>
+<main id="main" class="container"><article class="workspace">
+<div class="tool-task">
+<div class="tool-heading"><a class="breadcrumb" href="../index.html#all-tools">← 全部工具</a><h1>二维码生成器</h1>
+<p>把文字或网址变成可扫码的图片。</p>
+</div>
+<section class="work-panel" aria-label="二维码生成器">
+<div class="work-input">
+<h2>输入</h2>
+<p id="status" class="status" role="status" data-state="loading">正在准备工具…</p>
+<fieldset id="controls" class="controls" disabled>
+<div class="field">
+<label for="input">文字或网址</label>
+<textarea id="input" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+</div>
+<p class="hint">内容越长，二维码越密。容量取决于 UTF-8 字节数。</p>
+</fieldset>
+<noscript>
+<p>启用 JavaScript 后可使用此工具。</p>
+</noscript>
+</div>
+<div class="work-result">
+<h2>结果</h2>
+<div id="preview" class="qr-preview" hidden></div>
+<div class="field">
+<label for="format">下载格式</label>
+<select id="format"><option value="png">PNG</option><option value="svg">SVG</option>
+</select>
+</div>
+<button id="download" type="button" class="primary" disabled>下载二维码</button>
+<textarea id="manual-copy" aria-label="手动复制文本" spellcheck="false" autocapitalize="off" autocomplete="off" readonly hidden></textarea>
+</div>
+</section>
+</div>
+<div class="tool-info">
+<section>
+<h2>怎么用</h2>
+<p>粘贴内容后即可预览。选择 PNG 或 SVG，下载后用扫码器检查。</p>
+</section>
+<section>
+<h2>隐私</h2>
+<p>输入和结果均在当前浏览器内处理。</p>
+</section>
+<section>
+<h2>接下来可以用</h2>
+<ul class="related"><li><a href="image.html">图片压缩转换</a></li><li><a href="word-count.html">字数统计</a></li>
+</ul>
+</section>
+</div></article></main>
+<footer class="site-footer">
+<div class="container footer-inner">
+<div><strong>微工具站</strong>
+<p>文件和文本在当前浏览器内处理。</p>
+</div>
+<nav aria-label="页脚导航"><a href="../index.html#all-tools">全部工具</a><a href="../about.html">关于</a></nav>
+</div>
+</footer>
+</body>
+</html>
