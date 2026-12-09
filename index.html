@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; worker-src 'self'; img-src 'self' blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self' data:; worker-src 'self'; img-src 'self' blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>微工具站</title>
 <meta name="description" content="在浏览器里生成二维码、整理 PDF、压缩图片、统计字数、生成密码及校验 JSON。">
@@ -10,8 +10,8 @@
 <meta property="og:description" content="在浏览器里生成二维码、整理 PDF、压缩图片、统计字数、生成密码及校验 JSON。">
 <meta property="og:type" content="website"><link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
-<link rel="preload" href="assets/fonts/space-grotesk/latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-
+<script defer src="assets/site.js"></script>
+<script defer src="assets/home.js"></script>
 </head>
 <body>
 <a href="#main" class="skip">跳转到正文</a>
@@ -28,34 +28,62 @@
 </header>
 <main id="main" class="container">
 <section class="home-intro">
-<div class="hero-copy">
-<p class="eyebrow">6 款本地工具</p>
-<h1>在本机处理文件和文本</h1>
-<p class="hero-description">合并 PDF、压缩图片，或粘贴文本直接看结果。</p>
-<a class="hero-action" href="#all-tools">查看全部工具</a>
-<p class="hero-trust">无需注册，文件无需上传。</p>
+<h1>微工具工作台</h1>
+<section class="draft-window" aria-labelledby="draft-label" data-tool="word-count">
+<header class="draft-bar"><span class="mono">TXT</span><span class="capability">未命名草稿</span></header>
+<div class="draft-body">
+<div class="field">
+<label id="draft-label" for="draft-input">待统计文本</label>
+<textarea id="draft-input" spellcheck="false" autocapitalize="off" autocomplete="off">雨停后，我沿着河岸散步。桥下的水涨了一点，倒映着几盏刚亮起的路灯。
+
+回到家，我把今天看到的景象写下来，留作周末的游记。</textarea>
 </div>
-<div class="hero-example">
-<pre><code>{"工具":"微工具站","数量":6}</code></pre>
-<details>
-<summary>看一个排版示例</summary>
-<p>排版后</p>
-<pre><code>{
-  "工具": "微工具站",
-  "数量": 6
-}</code></pre>
-</details>
+<div class="draft-readout" role="status">
+<dl class="metrics">
+<div class="metric-primary"><dt>字符</dt><dd id="draft-chars">—</dd></div>
+<div><dt>汉字</dt><dd id="draft-han">—</dd></div>
+<div><dt>段落</dt><dd id="draft-paragraphs">—</dd></div>
+</dl>
+<p class="hint" id="draft-mode">正在准备统计…</p>
+</div>
+</div>
+<footer class="draft-footer"><a href="tools/word-count.html">打开完整字数统计 →</a></footer>
+</section>
+</section>
+<section id="all-tools"><h2>全部工具</h2>
+<div class="cards">
+<section class="file-tools"><h3>文件与图片</h3>
+<a class="tool-card" data-tool="qr" href="tools/qr.html"><div class="card-heading"><span class="icon-tile"><svg class="tool-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h6v6H3z M15 3h6v6h-6z M3 15h6v6H3z M15 15h3v3h3v3h-6z M12 3v6 M3 12h6 M12 12h1 M18 12h3 M12 16v5"/></svg></span><h4>二维码生成器</h4></div><p>把文字或网址变成可扫码的图片。</p><span class="capability">PNG / SVG</span></a>
+<a class="tool-card" data-tool="pdf" href="tools/pdf.html"><div class="card-heading"><span class="icon-tile"><svg class="tool-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v5h5 M9 12h6 M9 16h6"/></svg></span><h4>PDF 合并与拆分</h4></div><p>按顺序合并文档，或提取指定页面。</p><span class="capability">PDF · 按页处理</span></a>
+<a class="tool-card" data-tool="image" href="tools/image.html"><div class="card-heading"><span class="icon-tile"><svg class="tool-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3z M3 17l5-5 4 4 3-3 6 5 M15 8h.01"/></svg></span><h4>图片压缩转换</h4></div><p>缩小图片体积，调整尺寸或更换格式。</p><span class="capability">JPEG / PNG / WebP</span></a>
+</section>
+<section class="text-tools"><h3>文本与数据</h3>
+<a class="tool-card" data-tool="word-count" href="tools/word-count.html"><div class="card-heading"><span class="icon-tile"><svg class="tool-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16 M4 10h12 M4 15h16 M4 20h8"/></svg></span><h4>字数统计</h4></div><span class="capability">纯文本 · TXT</span></a>
+<a class="tool-card" data-tool="password" href="tools/password.html"><div class="card-heading"><span class="icon-tile"><svg class="tool-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h16v11H4z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3"/></svg></span><h4>密码生成与强度检测</h4></div><span class="capability">8–128 位 · 五级评分</span></a>
+<a class="tool-card" data-tool="json" href="tools/json.html"><div class="card-heading"><span class="icon-tile"><svg class="tool-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H7v6l-3 3 3 3v6h2 M15 3h2v6l3 3-3 3v6h-2"/></svg></span><h4>JSON 格式化校验</h4></div><span class="capability">JSON · 保留原始数字和键</span></a>
+</section>
 </div>
 </section>
-<section id="all-tools"><h2>全部工具</h2><div class="cards">
-<a class="tool-card" href="tools/qr.html"><div class="card-heading"><span class="icon-tile"><svg class="tool-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h6v6H3z M15 3h6v6h-6z M3 15h6v6H3z M15 15h3v3h3v3h-6z M12 3v6 M3 12h6 M12 12h1 M18 12h3 M12 16v5"/></svg></span><h3>二维码生成器</h3></div><p>把文字或网址变成可扫码的图片。</p><span class="capability">PNG / SVG</span></a>
-<a class="tool-card" href="tools/pdf.html"><div class="card-heading"><span class="icon-tile"><svg class="tool-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v5h5 M9 12h6 M9 16h6"/></svg></span><h3>PDF 合并与拆分</h3></div><p>按顺序合并文档，或提取指定页面。</p><span class="capability">PDF · 按页处理</span></a>
-<a class="tool-card" href="tools/image.html"><div class="card-heading"><span class="icon-tile"><svg class="tool-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3z M3 17l5-5 4 4 3-3 6 5 M15 8h.01"/></svg></span><h3>图片压缩转换</h3></div><p>缩小图片体积，调整尺寸或更换格式。</p><span class="capability">JPEG / PNG / WebP</span></a>
-<a class="tool-card" href="tools/word-count.html"><div class="card-heading"><span class="icon-tile"><svg class="tool-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16 M4 10h12 M4 15h16 M4 20h8"/></svg></span><h3>字数统计</h3></div><p>实时查看字符、汉字、词数和段落。</p><span class="capability">纯文本 · TXT</span></a>
-<a class="tool-card" href="tools/password.html"><div class="card-heading"><span class="icon-tile"><svg class="tool-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h16v11H4z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3"/></svg></span><h3>密码生成与强度检测</h3></div><p>生成随机密码，查看样例的强度。</p><span class="capability">8–128 位 · 五级评分</span></a>
-<a class="tool-card" href="tools/json.html"><div class="card-heading"><span class="icon-tile"><svg class="tool-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H7v6l-3 3 3 3v6h2 M15 3h2v6l3 3-3 3v6h-2"/></svg></span><h3>JSON 格式化校验</h3></div><p>检查语法，按需缩进或压紧。</p><span class="capability">JSON · 保留原始数字和键</span></a>
-</div></section>
-<section class="info-block"><h2>文件留在本机</h2><p>六项工具均可免费使用，无需上传或注册。工具就绪后，即可断网处理新输入。</p><a href="about.html">了解如何验证本地处理</a></section>
+<section class="workflow" aria-labelledby="workflow-title">
+<h2 id="workflow-title">怎么用</h2>
+<ol>
+<li><a href="tools/pdf.html">选 PDF 合并工具</a></li>
+<li>在浏览器内排好文件并合并</li>
+<li>下载合并后的 PDF</li>
+</ol>
+</section>
+<section class="info-block local-proof">
+<h2>0 字节上传</h2>
+<div>
+<p><strong>处理本次输入时</strong></p>
+<ol>
+<li>工具就绪后，在开发者工具的 Network 面板清空请求列表。</li>
+<li>处理新输入，检查是否有新增请求。</li>
+<li>切换离线，换一份样例，确认仍能得到新结果。</li>
+</ol>
+<a href="about.html#verify-local">查看完整验证步骤 →</a>
+</div>
+</section>
 </main>
 <footer class="site-footer">
 <div class="container footer-inner">
@@ -74,8 +102,10 @@
 <a href="tools/password.html">密码生成与强度检测</a>
 </div>
 <div class="footer-group">
-<a href="index.html#all-tools">全部工具</a>
-<a href="about.html">关于</a>
+<strong>使用说明</strong>
+<a href="about.html#drafts-downloads">文件、下载与草稿</a>
+<a href="about.html#verify-local">验证本地处理</a>
+<a href="about.html#licenses">许可</a>
 </div>
 </nav>
 </div>

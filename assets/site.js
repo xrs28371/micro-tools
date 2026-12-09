@@ -1,5 +1,6 @@
 'use strict';
 
+const scriptUrl = document.currentScript.src;
 const $ = (id) => document.getElementById(id);
 
 const site = (() => {
@@ -14,6 +15,7 @@ const site = (() => {
 
   function clearManual() {
     copyVersion++;
+    if (!manual) return;
     manual.hidden = true;
     manual.value = '';
   }
@@ -96,7 +98,7 @@ const site = (() => {
     function start() {
       stop();
       try {
-        const current = new Worker('../assets/workers/' + name + '.worker.js');
+        const current = new Worker(new URL('workers/' + name + '.worker.js', scriptUrl));
         instance = current;
         current.onmessage = ({ data }) => {
           if (current !== instance) return;
