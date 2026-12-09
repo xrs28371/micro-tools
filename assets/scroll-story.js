@@ -223,7 +223,12 @@
     invalidate();
   });
   narrow.addEventListener('change', handoff);
-  if (!eligible() || !/^(navigate|reload)$/.test(performance.getEntriesByType('navigation')[0]?.type)) consume();
+  // 只在确定是后退/前进导航或锚点时跳过入场；导航类型取不到（老 WebKit 返回空数组）
+  // 或加载瞬间可见性不确定时，默认播放——不要因门控误判把动画永久关掉。
+  // 滚动/隐藏/菜单等情况仍由 render() 里的 !eligible() / menu.open 兜底。
+  const navType = performance.getEntriesByType('navigation')[0]?.type
+    ?? (performance.navigation && performance.navigation.type === 2 ? 'back_forward' : undefined);
+  if (location.href.includes('#') || navType === 'back_forward') consume();
   motion.addEventListener('change', syncMotion);
   document.fonts.ready.then(invalidate);
   syncMotion();
