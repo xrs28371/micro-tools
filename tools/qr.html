@@ -22,6 +22,7 @@
 <header class="site-header">
 <div class="container header-inner">
 <a class="brand" href="../index.html"><img src="../assets/icon.svg" width="24" height="24" alt="">微工具站</a>
+<span class="local-label">本机处理</span>
 <nav aria-label="站点导航">
 <a href="../index.html#all-tools">全部工具</a>
 <details class="menu"><summary>工具<span aria-hidden="true">⌄</span></summary>
@@ -44,6 +45,10 @@
 <div class="field">
 <label for="input">文字或网址</label>
 <textarea id="input" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+<details class="input-example">
+<summary>查看示例文字</summary>
+<p>周六十点，图书馆见。</p>
+</details>
 </div>
 <p class="hint">内容越长，二维码越密。容量取决于 UTF-8 字节数。</p>
 </fieldset>
@@ -54,6 +59,7 @@
 <div class="work-result">
 <h2>结果</h2>
 <div id="preview" class="qr-preview" hidden></div>
+<p class="preview-hint hint">输入文字后，这里会显示可下载的二维码。</p>
 <div class="field">
 <label for="format">下载格式</label>
 <select id="format"><option value="png">PNG</option><option value="svg">SVG</option>
@@ -84,7 +90,24 @@
 <div><strong>微工具站</strong>
 <p>文件和文本在当前浏览器内处理。</p>
 </div>
-<nav aria-label="页脚导航"><a href="../index.html#all-tools">全部工具</a><a href="../about.html">关于</a></nav>
+<nav aria-label="页脚导航">
+<div class="footer-group">
+<strong>文件与图片</strong>
+<a href="pdf.html">PDF 合并与拆分</a>
+<a href="image.html">图片压缩转换</a>
+<a href="qr.html">二维码生成器</a>
+</div>
+<div class="footer-group">
+<strong>文本与数据</strong>
+<a href="word-count.html">字数统计</a>
+<a href="json.html">JSON 格式化校验</a>
+<a href="password.html">密码生成与强度检测</a>
+</div>
+<div class="footer-group">
+<a href="../index.html#all-tools">全部工具</a>
+<a href="../about.html">关于</a>
+</div>
+</nav>
 </div>
 </footer>
 </body>

@@ -20,6 +20,7 @@
 <header class="site-header">
 <div class="container header-inner">
 <a class="brand" href="../index.html"><img src="../assets/icon.svg" width="24" height="24" alt="">微工具站</a>
+<span class="local-label">本机处理</span>
 <nav aria-label="站点导航">
 <a href="../index.html#all-tools">全部工具</a>
 <details class="menu"><summary>工具<span aria-hidden="true">⌄</span></summary>
@@ -29,7 +30,7 @@
 </nav>
 </div>
 </header>
-<main id="main" class="container"><article class="workspace">
+<main id="main" class="container"><article class="workspace text-workspace">
 <div class="tool-task">
 <div class="tool-heading"><a class="breadcrumb" href="../index.html#all-tools">← 全部工具</a><h1>字数统计</h1>
 <p>实时查看字符、汉字、词数和段落。</p>
@@ -42,6 +43,10 @@
 <div class="field">
 <label for="input">待统计文本</label>
 <textarea id="input" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+<details class="input-example">
+<summary>查看示例文本</summary>
+<p>春风来了。</p>
+</details>
 </div>
 <div class="field">
 <label for="file">导入 UTF-8 文本</label><input id="file" type="file" accept=".txt,text/plain" aria-describedby="file-limit">
@@ -58,7 +63,7 @@
 <div class="work-result">
 <h2>结果</h2>
 <dl class="metrics">
-<div><dt>字符</dt><dd id="chars">0</dd>
+<div class="metric-primary"><dt>字符</dt><dd id="chars">0</dd>
 </div>
 <div><dt>非空白字符</dt><dd id="nonspace">0</dd>
 </div>
@@ -98,7 +103,24 @@
 <div><strong>微工具站</strong>
 <p>文件和文本在当前浏览器内处理。</p>
 </div>
-<nav aria-label="页脚导航"><a href="../index.html#all-tools">全部工具</a><a href="../about.html">关于</a></nav>
+<nav aria-label="页脚导航">
+<div class="footer-group">
+<strong>文件与图片</strong>
+<a href="pdf.html">PDF 合并与拆分</a>
+<a href="image.html">图片压缩转换</a>
+<a href="qr.html">二维码生成器</a>
+</div>
+<div class="footer-group">
+<strong>文本与数据</strong>
+<a href="word-count.html">字数统计</a>
+<a href="json.html">JSON 格式化校验</a>
+<a href="password.html">密码生成与强度检测</a>
+</div>
+<div class="footer-group">
+<a href="../index.html#all-tools">全部工具</a>
+<a href="../about.html">关于</a>
+</div>
+</nav>
 </div>
 </footer>
 </body>

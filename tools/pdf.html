@@ -20,6 +20,7 @@
 <header class="site-header">
 <div class="container header-inner">
 <a class="brand" href="../index.html"><img src="../assets/icon.svg" width="24" height="24" alt="">微工具站</a>
+<span class="local-label">本机处理</span>
 <nav aria-label="站点导航">
 <a href="../index.html#all-tools">全部工具</a>
 <details class="menu"><summary>工具<span aria-hidden="true">⌄</span></summary>
@@ -45,14 +46,15 @@
 </select>
 </div>
 <div class="drop" id="drop">
-<label for="file">拖放文件到这里，或点选文件</label><input id="file" type="file" accept=".pdf,application/pdf" aria-describedby="file-limit" multiple>
+<label for="file">拖入 PDF 文件</label><input id="file" type="file" accept=".pdf,application/pdf" aria-describedby="file-limit" multiple>
 </div>
-<p class="hint" id="file-limit">合并至少选择两份 PDF，拆分选择一份。仅复制页面，书签、交互表单和数字签名可能无法保留。 可处理大小取决于浏览器和设备可用内存。文件不离开本机，可在开发者工具 Network 中验证。</p>
+<p class="hint" id="file-limit">合并至少 2 份，提取页面只需 1 份。仅复制页面，书签、交互表单和数字签名可能无法保留。 可处理大小取决于浏览器和设备可用内存。文件不离开本机，可在开发者工具 Network 中验证。</p>
 <ol id="files" class="file-list" aria-label="已选 PDF"></ol>
 <p id="page-count" class="mono" hidden></p>
 <div id="range-field" hidden>
 <div class="field">
-<label for="range">提取页码（例如 1,3-5）</label><input id="range" type="text" autocomplete="off">
+<label for="range">提取页码</label><input id="range" type="text" autocomplete="off" aria-describedby="range-example">
+<p class="hint" id="range-example">例如 1,3-5，表示第 1 页和第 3 至 5 页。</p>
 </div>
 </div>
 <div class="actions">
@@ -93,7 +95,24 @@
 <div><strong>微工具站</strong>
 <p>文件和文本在当前浏览器内处理。</p>
 </div>
-<nav aria-label="页脚导航"><a href="../index.html#all-tools">全部工具</a><a href="../about.html">关于</a></nav>
+<nav aria-label="页脚导航">
+<div class="footer-group">
+<strong>文件与图片</strong>
+<a href="pdf.html">PDF 合并与拆分</a>
+<a href="image.html">图片压缩转换</a>
+<a href="qr.html">二维码生成器</a>
+</div>
+<div class="footer-group">
+<strong>文本与数据</strong>
+<a href="word-count.html">字数统计</a>
+<a href="json.html">JSON 格式化校验</a>
+<a href="password.html">密码生成与强度检测</a>
+</div>
+<div class="footer-group">
+<a href="../index.html#all-tools">全部工具</a>
+<a href="../about.html">关于</a>
+</div>
+</nav>
 </div>
 </footer>
 </body>

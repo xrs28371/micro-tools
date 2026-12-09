@@ -20,6 +20,7 @@
 <header class="site-header">
 <div class="container header-inner">
 <a class="brand" href="../index.html"><img src="../assets/icon.svg" width="24" height="24" alt="">微工具站</a>
+<span class="local-label">本机处理</span>
 <nav aria-label="站点导航">
 <a href="../index.html#all-tools">全部工具</a>
 <details class="menu"><summary>工具<span aria-hidden="true">⌄</span></summary>
@@ -40,9 +41,11 @@
 <p id="status" class="status" role="status" data-state="loading">正在准备工具…</p>
 <fieldset id="controls" class="controls" disabled>
 <div class="drop" id="drop">
-<label for="file">拖放文件到这里，或点选文件</label><input id="file" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="file-limit">
+<label for="file">拖入一张图片</label>
+<p class="hint">JPEG、PNG 或 WebP · 每次 1 张</p>
+<input id="file" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="file-limit">
 </div>
-<p class="hint" id="file-limit">支持 JPEG、PNG 和 WebP。仅输出静态图，动图不会保留动画。转 JPEG 时透明区域铺白。 可处理大小取决于浏览器和设备可用内存。文件不离开本机，可在开发者工具 Network 中验证。</p>
+<p class="hint" id="file-limit">仅输出静态图，动图不会保留动画。转 JPEG 时透明区域铺白。 可处理大小取决于浏览器和设备可用内存。文件不离开本机，可在开发者工具 Network 中验证。</p>
 <div class="field">
 <label for="format">输出格式</label>
 <select id="format"><option value="image/jpeg">JPEG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option>
@@ -72,6 +75,7 @@
 <label for="divider">前后对比（左：输出，右：原图）</label><input id="divider" type="range" min="0" max="100" value="50">
 </div>
 </div>
+<p class="preview-hint hint">生成后可拖动滑块，对比原图和结果。</p>
 <p id="image-result" class="mono">等待选择图片</p>
 <button id="download" type="button" class="primary" disabled>下载图片</button>
 <textarea id="manual-copy" aria-label="手动复制文本" spellcheck="false" autocapitalize="off" autocomplete="off" readonly hidden></textarea>
@@ -98,7 +102,24 @@
 <div><strong>微工具站</strong>
 <p>文件和文本在当前浏览器内处理。</p>
 </div>
-<nav aria-label="页脚导航"><a href="../index.html#all-tools">全部工具</a><a href="../about.html">关于</a></nav>
+<nav aria-label="页脚导航">
+<div class="footer-group">
+<strong>文件与图片</strong>
+<a href="pdf.html">PDF 合并与拆分</a>
+<a href="image.html">图片压缩转换</a>
+<a href="qr.html">二维码生成器</a>
+</div>
+<div class="footer-group">
+<strong>文本与数据</strong>
+<a href="word-count.html">字数统计</a>
+<a href="json.html">JSON 格式化校验</a>
+<a href="password.html">密码生成与强度检测</a>
+</div>
+<div class="footer-group">
+<a href="../index.html#all-tools">全部工具</a>
+<a href="../about.html">关于</a>
+</div>
+</nav>
 </div>
 </footer>
 </body>
