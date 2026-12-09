@@ -8,12 +8,14 @@
 <meta name="description" content="在浏览器里生成二维码、整理 PDF、压缩图片、统计字数、生成密码及校验 JSON。">
 <meta property="og:title" content="微工具站">
 <meta property="og:description" content="在浏览器里生成二维码、整理 PDF、压缩图片、统计字数、生成密码及校验 JSON。">
-<meta property="og:type" content="website"><link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
 <script defer src="assets/site.js"></script>
 <script defer src="assets/home.js"></script>
+<script defer src="assets/scroll-story.js"></script>
 </head>
-<body>
+<body class="home-story">
 <a href="#main" class="skip">跳转到正文</a>
 <header class="site-header">
 <div class="container header-inner">
@@ -26,11 +28,11 @@
 </nav>
 </div>
 </header>
-<main id="main" class="container">
-<section class="home-intro">
-<h1>微工具工作台</h1>
+<main id="main">
+<section class="home-intro story-beat"><div class="container story-content">
+<h1>微工具工作台</h1><svg class="story-local" viewBox="0 0 32 28" aria-hidden="true" focusable="false"><g data-intro="local"><path data-fold d="M4 3h15l9 9v13H4z M19 3v9h9"/></g></svg>
 <section class="draft-window" aria-labelledby="draft-label" data-tool="word-count">
-<header class="draft-bar"><span class="mono">TXT</span><span class="capability">未命名草稿</span></header>
+<header class="draft-bar"><span class="mono">TXT</span><span class="capability">未命名草稿</span><span data-intro="line" aria-hidden="true"></span></header>
 <div class="draft-body">
 <div class="field">
 <label id="draft-label" for="draft-input">待统计文本</label>
@@ -49,8 +51,8 @@
 </div>
 <footer class="draft-footer"><a href="tools/word-count.html">打开完整字数统计 →</a></footer>
 </section>
-</section>
-<section id="all-tools"><h2>全部工具</h2>
+</div></section>
+<section id="all-tools" class="story-beat"><div class="container story-content"><h2>全部工具</h2><svg class="story-local" viewBox="0 0 32 28" aria-hidden="true" focusable="false"><path d="M4 3h14v23H4z"/><rect data-tag x="16" y="3" width="12" height="3" fill="#244DB1"/><rect data-tag x="16" y="7" width="12" height="3" fill="#943C2E"/><rect data-tag x="16" y="11" width="12" height="3" fill="#4C6025"/><rect data-tag x="16" y="15" width="12" height="3" fill="#51419C"/><rect data-tag x="16" y="19" width="12" height="3" fill="#805000"/><rect data-tag x="16" y="23" width="12" height="3" fill="#903454"/></svg>
 <div class="cards">
 <section class="file-tools"><h3>文件与图片</h3>
 <a class="tool-card" data-tool="qr" href="tools/qr.html"><div class="card-heading"><span class="icon-tile"><svg class="tool-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h6v6H3z M15 3h6v6h-6z M3 15h6v6H3z M15 15h3v3h3v3h-6z M12 3v6 M3 12h6 M12 12h1 M18 12h3 M12 16v5"/></svg></span><h4>二维码生成器</h4></div><p>把文字或网址变成可扫码的图片。</p><span class="capability">PNG / SVG</span></a>
@@ -63,19 +65,11 @@
 <a class="tool-card" data-tool="json" href="tools/json.html"><div class="card-heading"><span class="icon-tile"><svg class="tool-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H7v6l-3 3 3 3v6h2 M15 3h2v6l3 3-3 3v6h-2"/></svg></span><h4>JSON 格式化校验</h4></div><span class="capability">JSON · 保留原始数字和键</span></a>
 </section>
 </div>
-</section>
-<section class="workflow" aria-labelledby="workflow-title">
-<h2 id="workflow-title">怎么用</h2>
-<ol>
-<li><a href="tools/pdf.html">选 PDF 合并工具</a></li>
-<li>在浏览器内排好文件并合并</li>
-<li>下载合并后的 PDF</li>
-</ol>
-</section>
-<section class="info-block local-proof">
-<h2>0 字节上传</h2>
+</div></section>
+<section class="info-block local-proof story-beat"><div class="container story-content">
+<div class="proof-heading"><h2><span>0</span> 字节上传</h2><svg class="story-local" viewBox="0 0 32 28" aria-hidden="true" focusable="false"><rect data-stamp x="7" y="5" width="17" height="17" rx="1"/></svg>
+<p><strong>处理本次输入时</strong></p></div>
 <div>
-<p><strong>处理本次输入时</strong></p>
 <ol>
 <li>工具就绪后，在开发者工具的 Network 面板清空请求列表。</li>
 <li>处理新输入，检查是否有新增请求。</li>
@@ -83,11 +77,19 @@
 </ol>
 <a href="about.html#verify-local">查看完整验证步骤 →</a>
 </div>
-</section>
+</div></section>
+<section class="workflow story-beat" aria-labelledby="workflow-title"><div class="container story-content">
+<h2 id="workflow-title">怎么用</h2><svg class="story-local" viewBox="0 0 32 28" aria-hidden="true" focusable="false"><path data-edge d="M4 7h24"/><path data-edge d="M4 14h24"/><path data-edge d="M10 21h12"/></svg>
+<ol>
+<li><a href="tools/pdf.html">选 PDF 合并工具</a></li>
+<li>在浏览器内排好文件并合并</li>
+<li>下载合并后的 PDF</li>
+</ol>
+</div></section>
 </main>
-<footer class="site-footer">
-<div class="container footer-inner">
-<div><strong>微工具站</strong><p>文件和文本在当前浏览器内处理。</p></div>
+<footer class="site-footer story-beat">
+<div class="container footer-inner story-content">
+<div><h2>微工具站</h2><svg class="story-local" viewBox="0 0 32 28" aria-hidden="true" focusable="false"><path data-file d="M9 5h10l5 5v8H9z"/><path data-slot d="M4 20h24"/></svg><p>文件和文本在当前浏览器内处理。</p></div>
 <nav aria-label="页脚导航">
 <div class="footer-group">
 <strong>文件与图片</strong>
@@ -110,5 +112,20 @@
 </nav>
 </div>
 </footer>
+<svg class="story-rail" viewBox="0 0 72 128" aria-hidden="true" focusable="false">
+<defs><clipPath id="story-slot-clip"><path d="M0 0h72v99H0z"/></clipPath></defs>
+<g clip-path="url(#story-slot-clip)">
+<g data-intro="paper"><g data-paper>
+<path data-shadow d="M14 33h35l11 11v52H14z" fill="#D6D2DD"/>
+<path d="M8 27h36l12 12v52H8z" fill="#fff" stroke="#7C887F"/>
+<g data-intro="fold"><path data-fold d="M44 27v12h16z" fill="#EEEAFC" stroke="#7C887F"/></g>
+<path d="M17 48h23m-23 8h18m-18 8h23" fill="none" stroke="#7C887F"/>
+<rect data-tag x="55" y="43" width="12" height="3" fill="#244DB1"/><rect data-tag x="55" y="50" width="12" height="3" fill="#943C2E"/><rect data-tag x="55" y="57" width="12" height="3" fill="#4C6025"/><rect data-tag x="55" y="64" width="12" height="3" fill="#51419C"/><rect data-tag x="55" y="71" width="12" height="3" fill="#805000"/><rect data-tag x="55" y="78" width="12" height="3" fill="#903454"/>
+<rect data-stamp x="22" y="48" width="23" height="23" rx="1" fill="none" stroke="#51419C" stroke-width="2"/>
+<g fill="none" stroke="#47534B"><path data-edge d="M16 73h30"/><path data-edge d="M16 78h30"/><path data-edge d="M24 83h14"/></g>
+</g></g>
+</g>
+<path data-slot d="M9 99h48" stroke="#47534B" stroke-width="2"/>
+</svg>
 </body>
 </html>
